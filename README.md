@@ -29,8 +29,9 @@ meio de um container conectado às duas redes.
 
 ## Imagem-base
 
-Todos os containers usam `alpine:latest` (ver `Dockerfile`), com `curl`
-(requisições HTTP), `iputils` (ping) e `socat` (repasse de conexões TCP).
+Todos os containers usam `alpine:latest` (ver `Dockerfile`), com os pacotes:
+`curl` (requisições HTTP), `iputils` (ping), `socat` (repasse de conexões TCP)
+e `busybox-extras` (traz o `httpd`, o servidor web usado no container_c).
 O Alpine foi escolhido por ser oficial e muito pequeno.
 O `CMD sleep infinity` mantém o container ativo para podermos entrar nele e testar.
 
@@ -88,3 +89,5 @@ dados nos dois sentidos. Quem faz a ponte é esse componente, não o Docker.
 - O repasse feito pelo `socat` é em nível TCP (não interpreta HTTP). É
   suficiente para a demonstração; em um cenário real, um proxy como o Nginx
   seria mais adequado.
+- O `httpd` não está no BusyBox padrão do Alpine; foi necessário instalar o
+  pacote `busybox-extras`.
