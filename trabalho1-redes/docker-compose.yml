@@ -1,24 +1,31 @@
 services:
-  container_a1:
+  container_a:
     build: .
-    container_name: container_a1
+    container_name: container_a
     networks:
-      - rede_a
+      - rede_front
 
-  container_a2:
+  container_b:
     build: .
-    container_name: container_a2
+    container_name: container_b
     networks:
-      - rede_a
+      - rede_front
+      - rede_back
 
-  container_b1:
+  container_c:
     build: .
-    container_name: container_b1
+    container_name: container_c
     networks:
-      - rede_b
+      - rede_back
+
+  container_d:
+    build: .
+    container_name: container_d
+    networks:
+      - rede_front
 
 networks:
-  rede_a:
+  rede_front:
     driver: bridge
-  rede_b:
+  rede_back:
     driver: bridge
